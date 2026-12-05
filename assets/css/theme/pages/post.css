@@ -1,8 +1,49 @@
 /* theme/pages/post.css */
 @layer pages {
-  /* The metas open the sidebar of a post (see layouts/partials/posts/sidebar.html):
-     stacked, without separators, the share button under them. */
-  .page-posts .sidebar .metas {
+  /* The title is in the hero, so the heading of the grid holds the metas
+     alone (hugolify-theme-posts' posts/heading-single.html). They open the
+     right column, above the sidebar and the table of contents, and come after
+     the text on a phone. */
+  .page-posts .container-single > .grid {
+    > .heading,
+    > .sidebar {
+      order: 1;
+    }
+
+    > nav {
+      order: 2;
+    }
+
+    @media (--tablet-wide) {
+      /* The text spans the rows of the right column, the last one takes its
+         extra height so the column stays packed at the top. Grid placement
+         follows the order property: back to the order of the HTML. */
+      grid-template-rows: auto auto 1fr;
+
+      > .heading,
+      > .sidebar,
+      > nav {
+        order: 0;
+      }
+
+      > .heading {
+        --grid-column: span 4 / -1;
+        grid-row: 1;
+      }
+
+      > .content {
+        grid-row: 1 / -1;
+      }
+
+      > .sidebar,
+      > .toc {
+        --grid-column: span 4 / -1;
+      }
+    }
+  }
+
+  /* The metas stacked, without separators, the share button under them */
+  .page-posts .container-single > .grid > .heading .metas {
     align-items: start;
     flex-direction: column;
 

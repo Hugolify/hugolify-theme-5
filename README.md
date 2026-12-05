@@ -8,7 +8,7 @@ Edit `config/_default/module.yaml`.
 
 ### V2
 
-This module carries both styling layers, so it works with either design module. Declare it **first**, before the section modules, the core theme and the styling module: it overrides partials of all three, and its mounts have to shadow theirs.
+This module carries both styling layers, so it works with either design module. Declare it **first**, before the section modules, the core theme and the styling module: its mounts have to shadow theirs (the core's call to action template, the SASS files of the section modules).
 
 ```yml
 imports:
@@ -27,9 +27,10 @@ imports:
 
 With **hugolify-theme-design-system** the theme comes from `assets/css/` and `assets/tokens/`; with **hugolify-theme-bootstrap** it comes from `assets/sass/`.
 
-**Minimum versions:** every page opens on a dark hero through the core's `params.hero.fallback` and `params.hero.ui`, which need:
+**Minimum versions:**
 
-- hugolify-theme **v2.81.0** or later
+- hugolify-theme **v2.85.0** or later: every page opens on a dark hero through the core's `params.hero.fallback` and `params.hero.ui` (v2.81.0), and a home page without blocks shows four entries per section through `params.<section>.latest.limit` (v2.85.0)
+- hugolify-theme-posts **v2.10.0** or later, if the site imports it: the title of a post is in its hero, and the heading under it keeps the metas alone, which the theme lays at the top of the right column. Older versions repeat the title there as a second h1
 - hugolify-theme-persons **v2.15.0** and hugolify-theme-places **v2.8.0** or later, if the site imports them: from these versions their single-page heroes take the `params.hero.ui` theme too, older ones keep the hero's default colours
 
 Update with `hugo mod get github.com/hugolify/hugolify-theme/v2@latest` (same for the section modules).

@@ -2,7 +2,7 @@
 /*
  * The call to action of theme 5 is a rounded panel inside the container, black
  * by default, its content centred. The panel is .block-cta-box, an element the
- * design system knows nothing about: see layouts/partials/blocks/templates/cta.html.
+ * design system knows nothing about: see layouts/_partials/blocks/templates/cta.html.
  *
  * A block theme colours the panel rather than the section, which stays on the
  * page ground.

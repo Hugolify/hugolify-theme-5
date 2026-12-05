@@ -36,7 +36,9 @@ params:
       _merge: deep
       theme: dark
 
-  # Thumbnails: portrait cards, four to a row
+  # Thumbnails: portrait cards, four to a row. The sections a home page
+  # without blocks lists show four of their latest entries, one full row
+  # (latest.limit, read by the core's commons/latest.html)
   thumbnail:
     _merge: deep
     desktop: '306x459'
@@ -44,6 +46,8 @@ params:
     scrollsnap: '242x363'
   casestudies:
     _merge: deep
+    latest:
+      limit: 4
     thumbnail:
       _merge: deep
       desktop: '306x459'
@@ -51,6 +55,8 @@ params:
       scrollsnap: '242x363'
   expertises:
     _merge: deep
+    latest:
+      limit: 4
     thumbnail:
       _merge: deep
       desktop: '306x459'
@@ -72,6 +78,8 @@ params:
       scrollsnap: '242x363'
   places:
     _merge: deep
+    latest:
+      limit: 4
     thumbnail:
       _merge: deep
       desktop: '306x459'
@@ -79,6 +87,8 @@ params:
       scrollsnap: '242x363'
   products:
     _merge: deep
+    latest:
+      limit: 4
     thumbnail:
       _merge: deep
       desktop: '306x459'
@@ -86,6 +96,8 @@ params:
       scrollsnap: '242x363'
   projects:
     _merge: deep
+    latest:
+      limit: 4
     thumbnail:
       _merge: deep
       desktop: '306x459'
@@ -93,6 +105,8 @@ params:
       scrollsnap: '242x363'
   posts:
     _merge: deep
+    latest:
+      limit: 4
     thumbnail:
       _merge: deep
       desktop: '306x459'
@@ -100,6 +114,8 @@ params:
       scrollsnap: '242x363'
   publications:
     _merge: deep
+    latest:
+      limit: 4
     thumbnail:
       _merge: deep
       desktop: '306x459'
@@ -114,6 +130,8 @@ params:
       scrollsnap: '242x363'
   services:
     _merge: deep
+    latest:
+      limit: 4
     thumbnail:
       _merge: deep
       desktop: '306x459'

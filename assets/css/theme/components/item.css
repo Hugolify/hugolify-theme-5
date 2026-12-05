@@ -130,9 +130,9 @@
     }
   }
 
-  /* A post or a publication shows its date over its title, no description
-     and no "read more": the card is the image */
-  .item:is(.post, .publication) > .content > :is(.btn, .description) {
+  /* A post, a publication, a case study or a page shows its title alone, no
+     description and no "read more": the card is the image */
+  .item:is(.casestudy, .page, .post, .publication) > .content > :is(.btn, .description) {
     display: none;
   }
 }

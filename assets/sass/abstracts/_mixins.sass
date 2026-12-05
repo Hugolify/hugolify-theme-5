@@ -11,20 +11,57 @@
     --bs-card-title-spacer-y: 0.25rem
     @extend .card
     box-shadow: -5px 5px 0 0 $shadow-color
+    // The image spans every row of a one-column grid and the text takes the
+    // last ones, over its bottom edge. The modules lay the metas, and the
+    // press badge of a publication, next to the link rather than in it: each
+    // gets a row of its own above the link, so they read over the title. The
+    // first row takes the space left, never less than the padding of the
+    // card: a long title on a short image grows the card rather than spilling
+    // out of it. Same layout as the design system's, see
+    // assets/css/theme/components/item.css
+    display: grid
+    grid-template-columns: minmax(0, 1fr)
+    grid-template-rows: [top] minmax(var(--bs-card-spacer-y), 1fr) [press] auto [metas] auto [content] auto [bottom]
+    > *,
+    &::after
+        grid-column: 1
+    > .media,
+    &::after
+        grid-row: top / bottom
+    // Painting order: the image (positioned, as a .ratio), the shade, the
+    // metas, then the link, whose layer covers the whole card. A z-index puts
+    // a grid item in that order without positioning it.
+    > .press
+        grid-row: press / metas
+        padding-left: var(--bs-card-spacer-x)
+        padding-right: var(--bs-card-spacer-x)
+        z-index: 2
+    > .metas
+        grid-row: metas / content
+        padding-left: var(--bs-card-spacer-x)
+        padding-right: var(--bs-card-spacer-x)
+        z-index: 2
+    // The metas above read as the first lines of the text
+    > .content
+        display: flex
+        flex-direction: column
+        grid-row: content / bottom
+        padding-top: 0
+        z-index: 3
+    // The shade rises from the bottom edge, over the image and under the text
+    &::after
+        background: linear-gradient(to top, black, rgba(0,0,0,0) 50%)
+        content: ''
+        pointer-events: none
+        z-index: 1
+    // The whole card is the link: the link stretches an invisible layer over it
+    > a.content::after
+        content: ''
+        inset: 0
+        position: absolute
     .content,
     .media
         border-radius: $card-border-radius
-    .content
-        background: linear-gradient(to top, black, rgba(0,0,0,0) 50%)
-        bottom: 0
-        display: flex
-        flex-direction: column
-        justify-content: flex-end
-        left: 0
-        position: absolute
-        right: 0
-        top: 0
-        z-index: 1
     .media
         --bs-aspect-ratio: 150%
         background-color: transparent
@@ -52,9 +89,7 @@
         @include button-outline-variant($light)
 
     &:not(:has(.media))
-        .content
-            aspect-ratio: .75
-            position: relative
+        aspect-ratio: .75
 
   
     @media (prefers-reduced-motion: no-preference)
@@ -66,3 +101,14 @@
         a:hover ~ .media
             img
                 transform: none
+
+// The card of a post, a publication, a case study or a page shows its title
+// alone, no description and no "read more": the card is the image
+@mixin card-title-only
+    .content
+        > .description,
+        > .btn
+            display: none
+        // The last thing shown, though not the last in the HTML
+        > .title
+            margin-bottom: 0

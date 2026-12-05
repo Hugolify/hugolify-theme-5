@@ -1,4 +1,33 @@
 .page-posts
+    // The title is in the hero, so the heading of the grid holds the metas
+    // alone: they open the right column, above the sidebar and the table of
+    // contents, and come after the text on a phone
+    // Spaced as the first block of the sidebar they used to open
+    .container-single > .grid
+        @include media-breakpoint-down(md)
+            > .heading
+                @include margin-top($global-spacing)
+                margin-bottom: 0
+                order: 4
+        @include media-breakpoint-up(md)
+            // The text spans the rows of the right column, the last one takes
+            // its extra height so the column stays packed at the top
+            grid-template-rows: auto auto 1fr
+            > .heading
+                @include margin-bottom($global-spacing)
+                grid-column: span 4 / -1
+                grid-row: 1
+            > .content
+                grid-row: 1 / -1
+            > .sidebar,
+            > .toc
+                grid-column: span 4 / -1
+                grid-row: auto
+        @include media-breakpoint-up(xxl)
+            > .heading,
+            > .sidebar,
+            > .toc
+                grid-column: span 3 / -1
     .metas
         flex-direction: column
         gap: .25rem
