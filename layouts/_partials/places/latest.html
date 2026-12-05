@@ -2,6 +2,6 @@
        Guarded, unlike the module's own: the home page calls this partial
        whenever it exists, and this theme makes it exist even where the
        places module is not installed. */ -}}
-{{- if templates.Exists "partials/places/items.html" -}}
+{{- if templates.Exists "_partials/places/items.html" -}}
   {{ partial "commons/latest.html" (dict "section" "places" "limit" 4) }}
 {{- end -}}

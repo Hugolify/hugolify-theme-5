@@ -2,6 +2,6 @@
        Guarded, unlike the module's own: the home page calls this partial
        whenever it exists, and this theme makes it exist even where the
        projects module is not installed. */ -}}
-{{- if templates.Exists "partials/projects/items.html" -}}
+{{- if templates.Exists "_partials/projects/items.html" -}}
   {{ partial "commons/latest.html" (dict "section" "projects" "limit" 4) }}
 {{- end -}}

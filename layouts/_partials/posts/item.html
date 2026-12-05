@@ -1,0 +1,12 @@
+{{- /* posts/item.html: the metas move into the link, over the image (see
+       posts/item/content.html). The metas and media partials come from
+       hugolify-theme-posts: without that module, fall back to the generic
+       page item instead of failing the build. */ -}}
+{{- if and (templates.Exists "_partials/posts/item/media.html") (templates.Exists "_partials/posts/item/metas.html") -}}
+<article class="item post" {{- partial "func/SetAnim.html" (dict "element" "item") }}>
+  {{ partial "posts/item/content.html" . }}
+  {{ partial "posts/item/media.html" . }}
+</article>
+{{- else -}}
+  {{ partial "pages/item.html" . }}
+{{- end -}}

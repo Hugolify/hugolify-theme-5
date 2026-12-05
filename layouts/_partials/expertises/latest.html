@@ -2,6 +2,6 @@
        Guarded, unlike the module's own: the home page calls this partial
        whenever it exists, and this theme makes it exist even where the
        expertises module is not installed. */ -}}
-{{- if templates.Exists "partials/expertises/items.html" -}}
+{{- if templates.Exists "_partials/expertises/items.html" -}}
   {{ partial "commons/latest.html" (dict "section" "expertises" "limit" 4) }}
 {{- end -}}

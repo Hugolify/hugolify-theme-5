@@ -2,6 +2,6 @@
        Guarded, unlike the module's own: the home page calls this partial
        whenever it exists, and this theme makes it exist even where the
        casestudies module is not installed. */ -}}
-{{- if templates.Exists "partials/casestudies/items.html" -}}
+{{- if templates.Exists "_partials/casestudies/items.html" -}}
   {{ partial "commons/latest.html" (dict "section" "casestudies" "limit" 4) }}
 {{- end -}}

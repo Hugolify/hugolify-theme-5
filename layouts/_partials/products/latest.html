@@ -2,6 +2,6 @@
        Guarded, unlike the module's own: the home page calls this partial
        whenever it exists, and this theme makes it exist even where the
        products module is not installed. */ -}}
-{{- if templates.Exists "partials/products/items.html" -}}
+{{- if templates.Exists "_partials/products/items.html" -}}
   {{ partial "commons/latest.html" (dict "section" "products" "limit" 4) }}
 {{- end -}}
