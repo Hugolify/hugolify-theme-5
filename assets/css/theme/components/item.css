@@ -46,7 +46,7 @@
     --item-metas-padding-block-start: 0;
     --item-metas-padding-inline: 0;
     --item-padding-block-end: var(--item-cover-padding);
-    --item-padding-block-start: var(--item-cover-padding);
+    --item-padding-block-start: 0;
     --item-padding-inline: var(--item-cover-padding);
     --item-shadow: var(--item-cover-shadow);
     --item-shadow-hover: var(--item-cover-shadow);
@@ -56,25 +56,60 @@
     --item-title-font-weight: var(--item-cover-title-font-weight);
     --item-title-line-height: var(--item-cover-title-line-height);
 
-    /* The image and the text share one grid cell: the card is as tall as the
-       image or as the text, whichever is taller, so a long title on a short
-       image grows the card rather than spilling out of it */
+    /* The image spans every row of a one-column grid and the text takes the
+       last ones, over its bottom edge. The modules lay the metas, and the press
+       badge of a publication, next to the link rather than in it: each gets a
+       row of its own above the link, so they read over the title whatever the
+       HTML. The first row takes the space left, never less than the padding of
+       the card: the card is as tall as the image or as the text, whichever is
+       taller, so a long title on a short image grows the card rather than
+       spilling out of it. */
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows:
+      [top] minmax(var(--item-cover-padding), 1fr)
+      [press] auto
+      [metas] auto
+      [content] auto
+      [bottom];
 
-    > .content,
-    > .media {
-      grid-area: 1 / 1;
+    > *,
+    &::after {
+      grid-column: 1;
     }
 
-    /* Over the image, gathered at its bottom edge */
-    .content {
+    > .media,
+    &::after {
+      grid-row: top / bottom;
+    }
+
+    > .press {
+      grid-row: press / metas;
+    }
+
+    > .metas {
+      --item-metas-padding-block-end: var(--item-gap);
+      --item-metas-padding-inline: var(--item-cover-padding);
+      grid-row: metas / content;
+    }
+
+    > .content {
+      grid-row: content / bottom;
+      z-index: 1;
+    }
+
+    /* The shade rises from the bottom edge, over the image and under the
+       text: painted right after the image, which the design system orders
+       first */
+    &::after {
       background-image: linear-gradient(
         to top,
         var(--item-cover-gradient-color-from),
         var(--item-cover-gradient-color-to) var(--item-cover-gradient-stop)
       );
-      justify-content: flex-end;
-      z-index: 1;
+      content: '';
+      order: var(--item-media-order, -1);
+      pointer-events: none;
     }
 
     .description,
@@ -93,5 +128,11 @@
     .btn {
       margin-block-start: var(--spacing-xs);
     }
+  }
+
+  /* A post or a publication shows its date over its title, no description
+     and no "read more": the card is the image */
+  .item:is(.post, .publication) > .content > :is(.btn, .description) {
+    display: none;
   }
 }

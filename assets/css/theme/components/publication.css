@@ -10,4 +10,11 @@
     pointer-events: auto;
     position: static;
   }
+
+  /* Next to the link, as the module lays it, it takes a row of the card of
+     its own (see theme/components/item.css) and the padding of the card */
+  .item.publication > .press {
+    padding-block-end: var(--item-gap);
+    padding-inline: var(--item-cover-padding);
+  }
 }
