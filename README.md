@@ -30,7 +30,7 @@ With **hugolify-theme-design-system** the theme comes from `assets/css/` and `as
 **Minimum versions:**
 
 - hugolify-theme **v2.85.0** or later: every page opens on a dark hero through the core's `params.hero.fallback` and `params.hero.ui` (v2.81.0), and a home page without blocks shows four entries per section through `params.<section>.latest.limit` (v2.85.0)
-- hugolify-theme-posts **v2.10.0** or later, if the site imports it: the title of a post is in its hero, and the heading under it keeps the metas alone, which the theme lays at the top of the right column. Older versions repeat the title there as a second h1
+- hugolify-theme-posts **v2.9.2** or later, if the site imports it: the title of a post is in its hero, and the heading under it keeps the metas alone, which the theme lays at the top of the right column. Older versions repeat the title there as a second h1
 - hugolify-theme-persons **v2.15.0** and hugolify-theme-places **v2.8.0** or later, if the site imports them: from these versions their single-page heroes take the `params.hero.ui` theme too, older ones keep the hero's default colours
 
 Update with `hugo mod get github.com/hugolify/hugolify-theme/v2@latest` (same for the section modules).
