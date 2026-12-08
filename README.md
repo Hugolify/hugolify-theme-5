@@ -30,6 +30,7 @@ With **hugolify-theme-design-system** the theme comes from `assets/css/` and `as
 **Minimum versions:**
 
 - hugolify-theme **v2.85.0** or later: every page opens on a dark hero through the core's `params.hero.fallback` and `params.hero.ui` (v2.81.0), and a home page without blocks shows four entries per section through `params.<section>.latest.limit` (v2.85.0)
+- hugolify-theme-design-system **1.52.0** or hugolify-theme-bootstrap **v1.39.0** or later: under the hero the title of a filtered list is an h2 (hugolify-theme v2.85.0), which these versions draw like the h1
 - hugolify-theme-posts **v2.9.2** or later, if the site imports it: the title of a post is in its hero, and the heading under it keeps the metas alone, which the theme lays at the top of the right column. Older versions repeat the title there as a second h1
 - hugolify-theme-persons **v2.15.0** and hugolify-theme-places **v2.8.0** or later, if the site imports them: from these versions their single-page heroes take the `params.hero.ui` theme too, older ones keep the hero's default colours
 - @uncinq/css-components **1.32.0** and @uncinq/component-tokens **1.16.0** or later, in the site's `node_modules`, with the design system: the buttons read their letter-spacing (`--btn-letter-spacing`) from there. Run `npm update` in a site that installed older ones
