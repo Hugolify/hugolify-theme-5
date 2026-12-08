@@ -55,6 +55,10 @@
     --item-title-font-size: var(--item-cover-title-font-size);
     --item-title-font-weight: var(--item-cover-title-font-weight);
     --item-title-line-height: var(--item-cover-title-line-height);
+    /* The price of a real estate card reads over the shade too */
+    --pricing-color-text: var(--item-cover-color-text);
+    --pricing-frequency-color-text: var(--item-cover-color-text);
+    --pricing-original-color-text: var(--item-cover-color-text);
 
     /* The image spans every row of a one-column grid and the text takes the
        last ones, over its bottom edge. The modules lay the metas, and the press
