@@ -5,12 +5,12 @@
   :root {
     --btn-font-size: var(--font-size-xs);
     --btn-gap: var(--size-8);
+    --btn-letter-spacing: var(--letter-spacing-md);
     --btn-line-height: var(--line-height-normal);
     --btn-padding-inline: var(--size-20);
     --btn-padding-block: var(--size-12);
     --btn-text-transform: uppercase;
     --btn-border-radius: var(--radius-2xl);
-    --btn-letter-spacing: var(--letter-spacing-md);
     --btn-icon: var(--icon-arrow);
     --btn-icon-margin-inline-start: -0.35rem;
     --btn-icon-size: var(--size-22);

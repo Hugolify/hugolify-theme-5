@@ -10,10 +10,6 @@
  * and anything wired to a panel.
  */
 @layer components {
-  .btn {
-    letter-spacing: var(--btn-letter-spacing);
-  }
-
   .btn:not(
     .btn-close,
     .btn-filter,
