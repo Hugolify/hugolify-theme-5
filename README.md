@@ -34,6 +34,7 @@ With **hugolify-theme-design-system** the theme comes from `assets/css/` and `as
 - hugolify-theme-posts **v2.9.2** or later, if the site imports it: the title of a post is in its hero, and the heading under it keeps the metas alone, which the theme lays at the top of the right column. Older versions repeat the title there as a second h1
 - hugolify-theme-persons **v2.15.0** and hugolify-theme-places **v2.8.0** or later, if the site imports them: from these versions their single-page heroes take the `params.hero.ui` theme too, older ones keep the hero's default colours
 - @uncinq/css-components **1.32.0** and @uncinq/component-tokens **1.16.0** or later, in the site's `node_modules`, with the design system: the buttons read their letter-spacing (`--btn-letter-spacing`) from there. Run `npm update` in a site that installed older ones
+- hugolify-theme-design-system **1.53.0** or later, with the design system: it loads the palette set by `params.palette` (hugolify-theme-palettes); older versions keep the grey and sienna defaults of @uncinq/design-tokens
 
 Update with `hugo mod get github.com/hugolify/hugolify-theme/v2@latest` (same for the section modules).
 
@@ -63,6 +64,16 @@ Add this import in `assets/sass/main.sass`
 - [Hugolify documentation](https://www.hugolify.io/docs/)
 - [Migration from v1 to v2](https://www.hugolify.io/docs/getting-started/migration/): what changes in a project moving to the v2 stack
 - [Design modules](https://www.hugolify.io/docs/customization/design/): design system and Bootstrap compared
+
+## Colours
+
+With hugolify-theme-design-system, the colours come from [hugolify-theme-palettes](https://github.com/hugolify/hugolify-theme-palettes), imported by this module: **mono** by default (black and white on cool greys, pale light and neutral grounds), set in its `hugo.yml`. Another palette of the module in the site's `config/_default/params.yaml`:
+
+```yml
+palette: navy
+```
+
+The theme reads semantic colours only: the header and the logo take `--color-brand` (black in mono). The flat offset shadow of the cards (`--color-shadow-offset`) stays a theme token, a step darker than the card it sits under, whatever the palette. With hugolify-theme-bootstrap the colours stay those of the SASS variables, the palettes do not apply.
 
 ## Design tokens
 

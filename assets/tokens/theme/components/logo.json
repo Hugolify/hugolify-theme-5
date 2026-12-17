@@ -1,9 +1,9 @@
 {
   "logo": {
     "color": {
-      "$value": "{color.black}",
+      "$value": "{color.brand.default}",
       "$type": "color",
-      "$description": "$header-color #000."
+      "$description": "$header-color #000: the brand colour of the palette (black in mono)."
     },
     "fontSize": {
       "$value": "{fontSize.lg}",

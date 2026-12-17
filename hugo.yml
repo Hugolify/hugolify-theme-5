@@ -1,4 +1,8 @@
 module:
+  # The colours come from hugolify-theme-palettes: mono by default
+  # (params.palette below), any other palette by the site's params.palette
+  imports:
+    - path: github.com/hugolify/hugolify-theme-palettes
   mounts:
     - source: assets
       target: assets
@@ -12,6 +16,11 @@ module:
 # in a section module): what follows adds to those maps instead of standing in
 # for them, so the keys this theme leaves alone keep their default.
 params:
+  # Colours: a palette of hugolify-theme-palettes (design system only, the
+  # Bootstrap build keeps its SASS variables). A site sets its own
+  # params.palette to change it.
+  palette: mono
+
   # Hero
   hero:
     _merge: deep

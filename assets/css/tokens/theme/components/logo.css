@@ -3,7 +3,7 @@
 /* theme/components/logo.css */
 @layer tokens {
   :root {
-    --logo-color: var(--color-black);
+    --logo-color: var(--color-brand);
     --logo-font-size: var(--font-size-lg);
   }
 }

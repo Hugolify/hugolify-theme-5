@@ -7,14 +7,14 @@
         "$description": "The bar is transparent and floats over the hero: the white is carried by the nav inside it."
       },
       "link": {
-        "$value": "{color.black}",
+        "$value": "{color.brand.default}",
         "$type": "color",
-        "$description": "$header-color #000."
+        "$description": "$header-color #000: the brand colour of the palette (black in mono)."
       },
       "text": {
-        "$value": "{color.black}",
+        "$value": "{color.brand.default}",
         "$type": "color",
-        "$description": "$header-color #000."
+        "$description": "$header-color #000: the brand colour of the palette (black in mono)."
       }
     },
     "height": {
