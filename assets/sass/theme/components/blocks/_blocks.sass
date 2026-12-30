@@ -1,13 +1,25 @@
 /*! purgecss start ignore */
-.block-bg
-    @include padding-bottom($global-spacing-double)
-    @include padding-top($global-spacing-double)
-section:not(.block-bg) + .block-bg
-    @include margin-top($global-spacing)
-.block-bg + section:not(.block-bg)
-    @include margin-top($global-spacing)
-.block-bg + .block-bg
-    padding-top: 0
-section.block-cta + .block-bg
-    @include margin-top($global-spacing-double)
+// Spacing of the block themes of hugolify-theme-bootstrap ($block-themes). A
+// call to action is left out: its theme colours the panel, and its section
+// stays on the page ground (see _cta.sass).
+@if variable-exists(block-themes)
+    $grounds: ()
+    @each $name, $color in $block-themes
+        $grounds: append($grounds, unquote(".block-#{$name}"), comma)
+    $theme: ":is(#{$grounds}):not(.block-cta)"
+
+    #{$theme}
+        @include padding-bottom($global-spacing-double)
+        @include padding-top($global-spacing-double)
+    section + #{$theme},
+    #{$theme} + section
+        @include margin-top($global-spacing)
+    section.block-cta + #{$theme}
+        @include margin-top($global-spacing-double)
+    // Two coloured grounds meet
+    #{$theme} + #{$theme}
+        margin-top: 0
+    @each $name, $color in $block-themes
+        .block-#{$name}:not(.block-cta) + .block-#{$name}:not(.block-cta)
+            padding-top: 0
 /*! purgecss end ignore */

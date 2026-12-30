@@ -55,3 +55,23 @@
             top: 0
             z-index: 1
 
+    // A block theme colours the panel rather than the section, as with the
+    // design system
+    @if variable-exists(block-themes)
+        @each $name, $color in $block-themes
+            $on: color-contrast($color)
+            &.block-#{$name}
+                --block-cta-background-color: #{$color}
+                --block-cta-color: #{$on}
+                .btn:first-of-type
+                    @include button-variant($on, $on, $color, $color, $color, $on)
+                .btn + .btn
+                    @include button-outline-variant($on, $color)
+                    --bs-btn-bg: transparent
+                @media (prefers-reduced-motion: no-preference)
+                    .block-cta-box:not(:has([role="group"])):hover
+                        --block-cta-background-color: #{$on}
+                        --block-cta-color: #{$color}
+                        --bs-heading-color: var(--block-cta-color)
+                main > &:last-child
+                    @include padding-bottom($global-spacing)
